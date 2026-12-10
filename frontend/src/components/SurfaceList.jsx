@@ -2,7 +2,7 @@
  * Dynamic list of surface entries with add/remove functionality.
  */
 import { useState } from "react"
-import { Box, Button, TextField, MenuItem } from "@mui/material"
+import { Box, Button, TextField, MenuItem, Alert, Typography } from "@mui/material"
 
 
 const SURFACE_KINDS = [
@@ -29,19 +29,27 @@ const SURFACE_MATERIALS = [
   { value: "grass_grid", label: "Grass Grid" },
 ]
 
-export function SurfaceRow({ surface, onChange, onRemove }) {
+export function SurfaceRow({ surface, onChange, onRemove, rowErrors, submitted }) {
   const [showHelper, setHelper] = useState(false)
   const [length, setLength] = useState('')
   const [width, setWidth] = useState('')
 
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
-      <TextField select label="Kind" sx={{ minWidth: 140 }} value={surface.kind} onChange={event => onChange(surface.id, { kind: event.target.value })}>
+      <Typography variant='h5'>Step 2: Enter the surfaces you would like to include in the estimate.</Typography>
+      <TextField select label="Kind" sx={{ minWidth: 140 }} value={surface.kind}
+        onChange={event => onChange(surface.id, { kind: event.target.value })}
+        error={submitted && rowErrors?.kind != null}
+        helperText={submitted ? rowErrors?.kind : ""}>
         {SURFACE_KINDS.map(k => (
           <MenuItem key={k.value} value={k.value}>{k.label}</MenuItem>
+           
         ))}
       </TextField>
-      <TextField select label="Material" sx={{ minWidth: 140 }} value={surface.material} onChange={event => onChange(surface.id, { material: event.target.value })}>
+      <TextField select label="Material" sx={{ minWidth: 140 }} value={surface.material}
+        onChange={event => onChange(surface.id, { material: event.target.value })}
+        error={submitted && rowErrors?.material != null}
+        helperText={submitted ? rowErrors?.material : ""}>
         {SURFACE_MATERIALS.map(m => (
           <MenuItem key={m.value} value={m.value}>{m.label}</MenuItem>
         ))}
@@ -51,6 +59,8 @@ export function SurfaceRow({ surface, onChange, onRemove }) {
         label="Area (sq ft)"
         value={surface.area_sqft}
         onChange={event => onChange(surface.id, { area_sqft: event.target.value })}
+        error={submitted && rowErrors?.area_sqft != null}
+        helperText={submitted ? rowErrors?.area_sqft : ""}
       />
       <Button onClick={() => setHelper(!showHelper)}>Don't know the area?</Button>
       {showHelper && (
@@ -77,7 +87,7 @@ export function SurfaceRow({ surface, onChange, onRemove }) {
   )
 }
 
-export default function SurfaceList({ surfaces, onChange }) {
+export default function SurfaceList({ surfaces, onChange, errors, submitted }) {
   const addSurface = () => {
     const newRow = { id: crypto.randomUUID(), kind: '', material: '', area_sqft: '', label: '' }
     onChange([...surfaces, newRow])
@@ -92,8 +102,18 @@ export default function SurfaceList({ surfaces, onChange }) {
   return (
     <div>
       <Button variant="contained" onClick={addSurface}>Add surface</Button>
+      {submitted && errors.surfaceList != null && (
+        <Alert severity="error">{errors.surfaceList}</Alert>
+      )}
       {surfaces.map(surface => (
-        <SurfaceRow key={surface.id} surface={surface} onChange={updateSurface} onRemove={removeSurface}></SurfaceRow>
+        <SurfaceRow
+          key={surface.id}
+          surface={surface}
+          onChange={updateSurface}
+          onRemove={removeSurface}
+          rowErrors={errors.surfaces[surface.id]}
+          submitted={submitted}
+        />
       ))}
     </div>
   )

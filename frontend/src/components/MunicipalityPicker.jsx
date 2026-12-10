@@ -4,7 +4,7 @@
 
 import { useState, useEffect } from 'react'
 import { fetchMunicipalities } from '../api/client'
-import { CircularProgress, Alert, MenuItem, Select, Button } from '@mui/material';
+import { CircularProgress, Alert, MenuItem, Select, Button, Typography } from '@mui/material';
 
 
 
@@ -26,6 +26,7 @@ export default function MunicipalityPicker({ onSelect }) {
 
   return (
     <>
+    <Typography variant='h5'>Step 1: Choose a municipality from the dropdown.</Typography>
       <Select value={selected} onChange={event => setSelected(event.target.value)}>
         {municipalities.map(m => (
           <MenuItem key={m.municipality_id} value={m.municipality_id}>{m.display_name}</MenuItem>
