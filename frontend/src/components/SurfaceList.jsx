@@ -36,7 +36,6 @@ export function SurfaceRow({ surface, onChange, onRemove, rowErrors, submitted }
 
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
-      <Typography variant='h5'>Step 2: Enter the surfaces you would like to include in the estimate.</Typography>
       <TextField select label="Kind" sx={{ minWidth: 140 }} value={surface.kind}
         onChange={event => onChange(surface.id, { kind: event.target.value })}
         error={submitted && rowErrors?.kind != null}

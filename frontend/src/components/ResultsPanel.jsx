@@ -8,6 +8,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
   TableRow,
   Typography,
@@ -111,31 +112,34 @@ export default function ResultsPanel({ result }) {
           <Typography variant='body2'>
             No pervious alternatives for these surfaces.
           </Typography>
+
         ) : (
-          <Table size='small'>
-            <TableHead>
-              <TableRow>
-                <TableCell>Surface</TableCell>
-                <TableCell>Swap</TableCell>
-                <TableCell align='right'>Area (sq ft)</TableCell>
-                <TableCell align='right'>Upfront cost</TableCell>
-                <TableCell align='right'>Savings per year if swapped alone</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {result.options.map((option, index) => (
-                <TableRow key={index}>
-                  <TableCell>{option.surface_label}</TableCell>
-                  <TableCell>
-                    {formatMaterial(option.from_material)} to {formatMaterial(option.to_material)}
-                  </TableCell>
-                  <TableCell align='right'>{formatArea(option.area_sqft)}</TableCell>
-                  <TableCell align='right'>{formatCurrency(option.upfront_cost_delta)}</TableCell>
-                  <TableCell align='right'>{formatCurrency(option.annual_fee_savings)}</TableCell>
+          <TableContainer>
+            <Table size='small'>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Surface</TableCell>
+                  <TableCell>Swap</TableCell>
+                  <TableCell align='right'>Area (sq ft)</TableCell>
+                  <TableCell align='right'>Upfront cost</TableCell>
+                  <TableCell align='right'>Savings/yr</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHead>
+              <TableBody>
+                {result.options.map((option, index) => (
+                  <TableRow key={index}>
+                    <TableCell>{option.surface_label}</TableCell>
+                    <TableCell>
+                      {formatMaterial(option.from_material)} to {formatMaterial(option.to_material)}
+                    </TableCell>
+                    <TableCell align='right'>{formatArea(option.area_sqft)}</TableCell>
+                    <TableCell align='right'>{formatCurrency(option.upfront_cost_delta)}</TableCell>
+                    <TableCell align='right'>{formatCurrency(option.annual_fee_savings)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
         )}
       </Box>
 

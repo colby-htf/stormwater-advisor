@@ -3,7 +3,7 @@
  */
 
 import { useState } from 'react'
-import { ThemeProvider, CssBaseline, Box, TextField, Button, CircularProgress, Alert, Typography } from '@mui/material'
+import { ThemeProvider, CssBaseline, Box, TextField, Button, CircularProgress, Alert, Typography, Container } from '@mui/material'
 import theme from './theme'
 import MunicipalityPicker from './components/MunicipalityPicker'
 import SurfaceList from './components/SurfaceList'
@@ -58,32 +58,35 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Typography variant='h2' align='center'>Stormwater Advisor</Typography>
-      <Typography variant='subtitle1' align='center'>An estimation tool for stormwater fees and potential savings</Typography>
-      {step === 1 && <MunicipalityPicker onSelect={handleSelect}></MunicipalityPicker>}
-      {step === 2 && (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <TextField label="Address" value={address} onChange={event => setAddress(event.target.value)}></TextField>
-          <TextField
-            type="number"
-            label="Parcel area (sq ft)"
-            value={parcelAreaSqft}
-            onChange={event => setParcelAreaSqft(event.target.value)}
-            error={submitted && errors.parcelAreaSqft != null}
-            helperText={submitted ? errors.parcelAreaSqft : ""}
-          />
-          <SurfaceList
-            surfaces={surfaces}
-            onChange={setSurfaces}
-            errors={errors}
-            submitted={submitted}
-          />
-          <Button disabled={loading} variant="contained" onClick={handleCalculate}>Calculate Estimate</Button>
-          {loading == true && <CircularProgress />}
-          {error !== null && <Alert severity="error">{error}</Alert>}
-        </Box>
-      )}
-      {step === 3 && <ResultsPanel result={result} />}
+      <Container maxWidth="md">
+        <Typography variant='h2' align='center' color='primary'>Stormwater Advisor</Typography>
+        <Typography variant='subtitle1' align='center' sx={{ mb: 3 }}>An estimation tool for stormwater fees and potential savings</Typography>
+        {step === 1 && <MunicipalityPicker onSelect={handleSelect}></MunicipalityPicker>}
+        {step === 2 && (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Typography variant='h5'>Step 2: Enter the surfaces you would like to include in the estimate.</Typography>
+            <TextField label="Address" value={address} onChange={event => setAddress(event.target.value)}></TextField>
+            <TextField
+              type="number"
+              label="Parcel area (sq ft)"
+              value={parcelAreaSqft}
+              onChange={event => setParcelAreaSqft(event.target.value)}
+              error={submitted && errors.parcelAreaSqft != null}
+              helperText={submitted ? errors.parcelAreaSqft : ""}
+            />
+            <SurfaceList
+              surfaces={surfaces}
+              onChange={setSurfaces}
+              errors={errors}
+              submitted={submitted}
+            />
+            <Button disabled={loading} variant="contained" onClick={handleCalculate}>Calculate Estimate</Button>
+            {loading == true && <CircularProgress />}
+            {error !== null && <Alert severity="error">{error}</Alert>}
+          </Box>
+        )}
+        {step === 3 && <ResultsPanel result={result} />}
+      </Container>
     </ThemeProvider>
   )
 
